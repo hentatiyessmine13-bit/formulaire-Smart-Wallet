@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Wallet - Questionnaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .question-block {
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-label {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .rating-scale {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .rating-item-label {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .rating-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .rating-options input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .rating-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .rating-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Smart Wallet</h1>
+            <p>Gestion intelligente de vos finances</p>
+            <p style="margin-top: 15px; font-size: 0.95em;">
+                Nous développons une application mobile innovante pour gérer vos finances personnelles et partagées. 
+                Votre avis est essentiel ! Ce questionnaire est anonyme et prendra moins de 5 minutes.
+            </p>
+        </div>
+
+        <div class="form-content">
+            <form id="smartWalletForm">
+                <!-- Question 1 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        1. Utilisez-vous ou souhaitez-vous utiliser une application de gestion financière personnelle ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q1" value="use" id="q1_1" required>
+                            <label for="q1_1">Oui, j'en utilise déjà</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="want" id="q1_2">
+                            <label for="q1_2">Non, mais j'aimerais essayer</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="no" id="q1_3">
+                            <label for="q1_3">Non, pas intéressé(e)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        2. Quels aspects de la gestion financière vous intéressent le plus ? <span class="required">*</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="option">
+                            <input type="checkbox" name="q2" value="tracking" id="q2_1">
+                            <label for="q2_1">Suivi des dépenses et revenus</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q2" value="reminders" id="q2_2">
+                            <label for="q2_2">Rappels automatiques pour factures et abonnements</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q2" value="shared" id="q2_3">
+                            <label for="q2_3">Gestion de budgets partagés (colocation, voyages, amis…)</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q2" value="savings" id="q2_4">
+                            <label for="q2_4">Objectifs d'épargne et motivation gamifiée</label>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Autre (précisez)" name="q2_other" style="margin-top: 10px;">
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        3. Avez-vous déjà rencontré des difficultés pour gérer vos finances ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q3" value="often" id="q3_1" required>
+                            <label for="q3_1">Oui, souvent</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="sometimes" id="q3_2">
+                            <label for="q3_2">Oui, parfois</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="never" id="q3_3">
+                            <label for="q3_3">Non, jamais</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="not_tried" id="q3_4">
+                            <label for="q3_4">Je n'ai jamais essayé</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        4. Quelle solution utilisez-vous actuellement pour gérer vos finances ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q4" value="excel" id="q4_1" required>
+                            <label for="q4_1">Carnet / feuille Excel</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="bank_app" id="q4_2">
+                            <label for="q4_2">Application bancaire</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="international" id="q4_3">
+                            <label for="q4_3">Application internationale (Revolut, Splitwise…)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" value="none" id="q4_4">
+                            <label for="q4_4">Je ne gère pas vraiment mes finances</label>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Autre (précisez)" name="q4_other" style="margin-top: 10px;">
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        5. Selon vous, quel est le plus grand problème des solutions actuelles ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q5" value="forgot_payments" id="q5_1" required>
+                            <label for="q5_1">Oubli des paiements récurrents</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="no_visibility" id="q5_2">
+                            <label for="q5_2">Manque de visibilité sur les dépenses futures</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="shared_budget" id="q5_3">
+                            <label for="q5_3">Gestion compliquée des budgets partagés</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="no_motivation" id="q5_4">
+                            <label for="q5_4">Absence de motivation pour épargner</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="price" id="q5_5">
+                            <label for="q5_5">Prix ou fonctionnalités limitées</label>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Autre (précisez)" name="q5_other" style="margin-top: 10px;">
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        6. Seriez-vous intéressé(e) par une application tunisienne mobile et intuitive qui résout ces problèmes ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q6" value="yes_certainly" id="q6_1" required>
+                            <label for="q6_1">Oui, certainement</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="probably_yes" id="q6_2">
+                            <label for="q6_2">Probablement oui</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="maybe" id="q6_3">
+                            <label for="q6_3">Peut-être</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="probably_no" id="q6_4">
+                            <label for="q6_4">Probablement non</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="no" id="q6_5">
+                            <label for="q6_5">Non</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        7. Quel budget seriez-vous prêt(e) à consacrer mensuellement pour une application de gestion financière complète et motivante ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q7" value="free" id="q7_1" required>
+                            <label for="q7_1">Gratuit, je préfère ne pas payer</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="less_10" id="q7_2">
+                            <label for="q7_2">Moins de 10 DT</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="10_20" id="q7_3">
+                            <label for="q7_3">10 à 20 DT</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="20_40" id="q7_4">
+                            <label for="q7_4">20 à 40 DT</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" value="more_40" id="q7_5">
+                            <label for="q7_5">Plus de 40 DT</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        8. Quelle est votre principale difficulté financière actuellement ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q8" value="forgot_payments" id="q8_1" required>
+                            <label for="q8_1">Oublis de paiements récurrents</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="unexpected" id="q8_2">
+                            <label for="q8_2">Dépenses imprévues / découvert</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="shared_budget" id="q8_3">
+                            <label for="q8_3">Gestion des budgets partagés</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" value="motivation" id="q8_4">
+                            <label for="q8_4">Manque de motivation pour épargner</label>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Autre (précisez)" name="q8_other" style="margin-top: 10px;">
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        9. À quel point seriez-vous intéressé(e) par les fonctionnalités suivantes ? <span class="required">*</span>
+                        <br><small style="color: #666;">(1 = Pas intéressé, 5 = Très intéressé)</small>
+                    </label>
+                    <div class="rating-scale">
+                        <div class="rating-item">
+                            <span class="rating-item-label">Rappels automatiques de paiements</span>
+                            <div class="rating-options">
+                                <input type="radio" name="q9_reminders" value="1" required>
+                                <input type="radio" name="q9_reminders" value="2">
+                                <input type="radio" name="q9_reminders" value="3">
+                                <input type="radio" name="q9_reminders" value="4">
+                                <input type="radio" name="q9_reminders" value="5">
+                            </div>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-item-label">Portefeuille partagé avec amis/colocataires</span>
+                            <div class="rating-options">
+                                <input type="radio" name="q9_shared" value="1" required>
+                                <input type="radio" name="q9_shared" value="2">
+                                <input type="radio" name="q9_shared" value="3">
+                                <input type="radio" name="q9_shared" value="4">
+                                <input type="radio" name="q9_shared" value="5">
+                            </div>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-item-label">Objectifs gamifiés et défis d'épargne</span>
+                            <div class="rating-options">
+                                <input type="radio" name="q9_gamified" value="1" required>
+                                <input type="radio" name="q9_gamified" value="2">
+                                <input type="radio" name="q9_gamified" value="3">
+                                <input type="radio" name="q9_gamified" value="4">
+                                <input type="radio" name="q9_gamified" value="5">
+                            </div>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-item-label">Calendrier financier prédictif et code couleur</span>
+                            <div class="rating-options">
+                                <input type="radio" name="q9_calendar" value="1" required>
+                                <input type="radio" name="q9_calendar" value="2">
+                                <input type="radio" name="q9_calendar" value="3">
+                                <input type="radio" name="q9_calendar" value="4">
+                                <input type="radio" name="q9_calendar" value="5">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rating-legend">
+                        <span>1 - Pas intéressé</span>
+                        <span>5 - Très intéressé</span>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        10. Préférez-vous utiliser l'application principalement pour : <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q10" value="personal" id="q10_1" required>
+                            <label for="q10_1">Gestion personnelle</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="shared" id="q10_2">
+                            <label for="q10_2">Gestion partagée (colocation, voyages, projets)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" value="savings" id="q10_3">
+                            <label for="q10_3">Objectifs d'épargne</label>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Autre (précisez)" name="q10_other" style="margin-top: 10px;">
+                </div>
+
+                <!-- Question 11 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        11. Âge : <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q11" value="18_24" id="q11_1" required>
+                            <label for="q11_1">18–24 ans</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q11" value="25_34" id="q11_2">
+                            <label for="q11_2">25–34 ans</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q11" value="35_44" id="q11_3">
+                            <label for="q11_3">35–44 ans</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q11" value="45_plus" id="q11_4">
+                            <label for="q11_4">45 ans et plus</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        12. Souhaitez-vous tester gratuitement Smart Wallet lors du lancement ? <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="option">
+                            <input type="radio" name="q12" value="yes" id="q12_1" required>
+                            <label for="q12_1">Oui</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q12" value="no" id="q12_2">
+                            <label for="q12_2">Non</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q12" value="maybe" id="q12_3">
+                            <label for="q12_3">Peut-être</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question-block">
+                    <label class="question-label">
+                        13. Si oui, veuillez entrer votre email :
+                    </label>
+                    <input type="email" name="q13" placeholder="votre.email@exemple.com">
+                </div>
+
+                <button type="submit" class="submit-btn">Envoyer mes réponses</button>
+                
+                <div class="success-message" id="successMessage">
+                    ✅ Merci pour votre participation ! Vos réponses ont été enregistrées avec succès.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('smartWalletForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Store data in memory
+            console.log('Form submitted with data:', data);
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+            
+            // Optional: Reset form after 3 seconds
+            setTimeout(() => {
+                this.reset();
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        });
+
+        // Add visual feedback for selected options
+        document.querySelectorAll('.option input[type="radio"], .option input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.type === 'radio') {
+                    // Remove selected class from all options in the same group
+                    document.querySelectorAll(`input[name="${this.name}"]`).forEach(radio => {
+                        radio.closest('.option').style.borderColor = '#e0e0e0';
+                        radio.closest('.option').style.backgroundColor = 'white';
+                    });
+                }
+                
+                // Add selected style to current option
+                if (this.checked) {
+                    this.closest('.option').style.borderColor = '#667eea';
+                    this.closest('.option').style.backgroundColor = '#f8f9ff';
+                } else {
+                    this.closest('.option').style.borderColor = '#e0e0e0';
+                    this.closest('.option').style.backgroundColor = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
